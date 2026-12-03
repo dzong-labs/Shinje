@@ -31,10 +31,10 @@ Shinje follows [Semantic Versioning](https://semver.org). Before 1.0, a breaking
 
 One job, `source`, runs on the tag, with only the permissions it needs. It:
 
-1. Refuses the tag unless its commit is on `main`.
+1. Refuses the tag unless its commit is on `main`, and refuses a tag that already has a release, draft or published.
 2. Archives the tagged commit with `git archive` as `shinje-<version>.tar.gz`, every file under a `shinje-<version>/` folder, and writes `SHA256SUMS`.
 3. Signs both with a GitHub artifact attestation, and keeps the signed bundle as `shinje.intoto.jsonl`.
-4. Creates a draft release with the archive, `SHA256SUMS` and the bundle, or adds them to a draft that already exists. It refuses a release that already has them, or has been published.
+4. Creates a draft release with the archive, `SHA256SUMS` and the bundle.
 
 ## How signing works
 
@@ -50,4 +50,6 @@ The tag is signed separately, by the maintainer's own key, so `git tag -v` and G
 
 ## If a run fails
 
-A published release is never changed; a fix ships as a new version. A failed run leaves at most a draft. If the cause was outside the repository, such as a network error, delete the draft release, which is never public, then re-run the job. A re-run uses `release.yml` as it is at the tagged commit, so if the cause was in the workflow, merge the fix, delete the draft release and the tag, and tag the new commit.
+A published release is never changed; a fix ships as a new version. A failed run leaves at most a draft and an attestation. If the cause was outside the repository, such as a network error, delete any draft release it left, which is never public, then run the job again. A re-run uses `release.yml` as it is at the tagged commit, so if the cause was in the repository, merge the fix, delete the draft release and the tag, and tag the new commit.
+
+A run that fails after signing but before creating the draft leaves an attestation with no release, so that version's files are signed twice when the job runs again.
