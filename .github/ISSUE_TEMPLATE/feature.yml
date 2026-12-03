@@ -1,0 +1,31 @@
+name: Feature request
+description: A concrete change you'd like Shinje to make.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An idea that isn't concrete yet is better started in [Discussions](https://github.com/dzong-labs/Shinje/discussions). Check [ROADMAP.md](https://github.com/dzong-labs/Shinje/blob/main/ROADMAP.md) first: it lists what's planned and what isn't.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you're trying to do, and why Shinje can't do it today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The change you propose
+      description: How Shinje would behave.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: textarea
+    id: security
+    attributes:
+      label: Security
+      description: Could this change which requests Shinje allows, or let a request, a signal or a policy control more than it does today?
