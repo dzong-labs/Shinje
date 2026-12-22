@@ -33,7 +33,7 @@ Enable the hooks once per clone:
 git config core.hooksPath .githooks
 ```
 
-The prepare-commit-msg hook signs off each commit.
+The prepare-commit-msg hook signs off each commit, and the commit-msg hook requires a `Fixes #N` line naming the issue the change implements, or `Fixes N/A` when there is none. The `Issue` check holds each pull request's description to the same rule.
 
 ## Tests
 
