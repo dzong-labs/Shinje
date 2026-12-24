@@ -77,7 +77,7 @@ Each check event needs:
 
 Shinje needs relationship changes as well as checks. A new grant followed by unusual access is a strong signal, and it takes both to see it.
 
-Sungma's planned Watch service is meant to stream both: every change to facts and namespaces, and every check. Sungma's architecture and roadmap describe only the changelog so far.
+Sungma's planned Watch service is meant to stream both: every change to facts and namespaces, and every check.
 
 ## Open questions
 
